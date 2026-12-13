@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MenuPrincipal } from "@/components/MenuPrincipal";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactElement } from "react";
-import { LOOKS, lookUrl, randomLook } from "@/lib/looks";
+import { HAIRS, LOOKS, lookUrl, randomLook } from "@/lib/looks";
 import { saveSelectedLook } from "@/lib/looks.functions";
 import { Vestiario } from "@/components/Vestiario";
 
@@ -77,21 +77,31 @@ describe("Seleção do closet", () => {
     for (const categoria of ["Cabelos", "Roupas", "Sapatos", "Acessórios"]) {
       expect(screen.getByRole("button", { name: categoria })).toHaveAttribute("aria-pressed", String(categoria === nome));
     }
-    expect(screen.getByRole("group", { name: `Itens de ${nome}` }).querySelectorAll("button")).toHaveLength(nome === "Roupas" ? 3 : 6);
+    expect(screen.getByRole("group", { name: `Itens de ${nome}` }).querySelectorAll("button")).toHaveLength(nome === "Roupas" ? 3 : nome === "Cabelos" ? 5 : 6);
     if (nome !== "Cabelos") expect(screen.queryByRole("group", { name: "Itens de Cabelos" })).not.toBeInTheDocument();
   });
 
   it("marca um item por categoria e preserva a escolha ao trocar de aba", () => {
     abrir();
-    fireEvent.click(screen.getByRole("button", { name: "Ondulado" }));
-    expect(screen.getByRole("button", { name: "Ondulado" })).toHaveAttribute("aria-pressed", "true");
-    fireEvent.click(screen.getByRole("button", { name: "Cacheado" }));
-    expect(screen.getByRole("button", { name: "Ondulado" })).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByRole("button", { name: "Cacheado" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Ondulado rosa" }));
+    expect(screen.getByRole("button", { name: "Ondulado rosa" })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Cacheado preto" }));
+    expect(screen.getByRole("button", { name: "Ondulado rosa" })).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("button", { name: "Cacheado preto" })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(screen.getByRole("button", { name: "Sapatos" }));
     fireEvent.click(screen.getByRole("button", { name: "Salto clássico" }));
     fireEvent.click(screen.getByRole("button", { name: "Cabelos" }));
-    expect(screen.getByRole("button", { name: "Cacheado" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Cacheado preto" })).toHaveAttribute("aria-pressed", "true");
+  });
+  it.each(HAIRS)("mostra a boneca correspondente a $nome", (hair) => {
+    abrir();
+    fireEvent.click(screen.getByRole("button", { name: hair.nome }));
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", hair.url);
+    expect(screen.getByRole("button", { name: "Salvar look" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "Sapatos" }));
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", hair.url);
+    fireEvent.click(screen.getByRole("button", { name: "Limpar" }));
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", lookUrl("basic"));
   });
 });
 
