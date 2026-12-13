@@ -43,7 +43,7 @@ export function Vestiario({ som, onSom, onVoltar, bloqueado = false }: Props) {
   const saved = useQuery({ queryKey: ["saved-look"], queryFn: () => read(), enabled: hydrated, retry: false, refetchOnWindowFocus: false });
   useEffect(() => {
     setHydrated(true);
-    for (const item of LOOKS) { const image = new Image(); image.src = item.url; }
+    for (const item of LOOKS) { const image = new Image(); image.src = item.url; const overlay = new Image(); overlay.src = item.overlay; }
   }, []);
   useEffect(() => {
     if (!touched.current && saved.data && isLookId(saved.data.lookId)) setLook(saved.data.lookId);
@@ -53,8 +53,9 @@ export function Vestiario({ som, onSom, onVoltar, bloqueado = false }: Props) {
     onSuccess: (data) => { queryClient.setQueryData(["saved-look"], data); setAviso("Look salvo!"); },
     onError: () => setAviso("Não foi possível salvar"),
   });
-  function vestir(id: LookId) { touched.current = true; setHair(null); setLook(id); setAviso(id === "basic" ? "Roupa básica restaurada" : "Salve para guardar seu look"); playMenuSound(som); }
+  function vestir(id: LookId) { touched.current = true; if (id === "basic") setHair(null); setLook(id); setAviso(id === "basic" ? "Roupa básica restaurada" : "Salve para guardar seu look"); playMenuSound(som); }
   const activeHair = HAIRS.find((item) => item.id === hair);
+  const activeLook = LOOKS.find((item) => item.id === look);
   const controlsLocked = bloqueado || saving.isPending;
   const atual = CATEGORIAS[categoria] ?? CATEGORIAS[0];
   return (
@@ -75,7 +76,8 @@ export function Vestiario({ som, onSom, onVoltar, bloqueado = false }: Props) {
         </div>
         <div className="vestiario-palco">
           <div className="vestiario-pedestal" aria-hidden="true" />
-          <img src={activeHair?.url ?? lookUrl(look)} alt="Personagem no vestiário" data-look={activeHair ? "basic" : look} data-hair={hair ?? ""} width={1024} height={1536} fetchPriority="high" className="vestiario-personagem" />
+          <img src={activeHair ? (activeLook ? activeHair.dressedUrl : activeHair.url) : lookUrl(look)} alt="Personagem no vestiário" data-look={look} data-hair={hair ?? ""} width={1024} height={1536} fetchPriority="high" className="vestiario-personagem" />
+          {activeHair && activeLook && <img src={activeLook.overlay} alt={`Roupa: ${activeLook.nome}`} data-testid="roupa-sobreposta" data-look={look} width={1024} height={1536} className="vestiario-personagem vestiario-roupa" />}
         </div>
         <aside className="vestiario-closet" aria-label="Meu closet">
           <div className="vestiario-closet-titulo"><Sparkles /><h2 data-title="Meu closet"><span>Meu closet</span></h2></div>
@@ -83,12 +85,12 @@ export function Vestiario({ som, onSom, onVoltar, bloqueado = false }: Props) {
             {CATEGORIAS.map(({ nome, icon: Icon }, i) => <button key={nome} type="button" disabled={bloqueado} aria-pressed={categoria === i} onClick={() => { setCategoria(i); playMenuSound(som); }}><Icon aria-hidden="true" /><small>{nome}</small></button>)}
           </div>
           <div className="vestiario-prateleiras" role="group" aria-label={`Itens de ${atual.nome}`}>
-            {categoria === 0 ? HAIRS.map((item) => <button key={item.id} type="button" disabled={controlsLocked} aria-label={item.nome} aria-pressed={hair === item.id} onClick={() => { touched.current = true; setHair(item.id); setAviso("Penteado escolhido! Salvar está disponível para Roupas."); playMenuSound(som); }}>
+            {categoria === 0 ? HAIRS.map((item) => <button key={item.id} type="button" disabled={controlsLocked} aria-label={item.nome} aria-pressed={hair === item.id} onClick={() => { touched.current = true; setHair(item.id); setAviso("Penteado escolhido! Sua roupa continua vestida."); playMenuSound(som); }}>
               <img src={item.thumbnail} alt="" width={320} height={400} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
               {hair === item.id && <span className="vestiario-escolhido" aria-hidden="true"><Check /></span>}
-            </button>) : categoria === 1 ? LOOKS.map((item) => <button key={item.id} type="button" disabled={controlsLocked} aria-label={item.nome} aria-pressed={!hair && look === item.id} onClick={() => vestir(item.id)}>
+            </button>) : categoria === 1 ? LOOKS.map((item) => <button key={item.id} type="button" disabled={controlsLocked} aria-label={item.nome} aria-pressed={look === item.id} onClick={() => vestir(item.id)}>
               <img className="vestiario-miniatura" src={item.url} alt="" width={1024} height={1536} />
-              {!hair && look === item.id && <span className="vestiario-escolhido" aria-hidden="true"><Check /></span>}
+              {look === item.id && <span className="vestiario-escolhido" aria-hidden="true"><Check /></span>}
             </button>) : atual.itens.map((nome, i) => <button key={`${categoria}-${i}`} type="button" disabled={bloqueado} aria-label={nome} aria-pressed={escolhas[categoria] === i} onClick={() => { setEscolhas((prev) => ({ ...prev, [categoria]: i })); playMenuSound(som); }}>
               <FashionIcon kind={atual.kinds[i] ?? atual.kinds[0]} variant={i} />
               <span className="vestiario-item-numero" aria-hidden="true">{i + 1}</span>

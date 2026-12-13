@@ -118,6 +118,24 @@ describe("Looks enviados", () => {
     fireEvent.click(screen.getByRole("button", { name: "Roupas" }));
     expect(screen.getByRole("button", { name: look.nome })).toHaveAttribute("aria-pressed", "true");
   });
+  it.each(LOOKS)("mantém $nome ao selecionar qualquer cabelo e trocar roupa", (look) => {
+    abrir();
+    fireEvent.click(screen.getByRole("button", { name: "Roupas" }));
+    fireEvent.click(screen.getByRole("button", { name: look.nome }));
+    for (const hair of HAIRS) {
+      fireEvent.click(screen.getByRole("button", { name: "Cabelos" }));
+      fireEvent.click(screen.getByRole("button", { name: hair.nome }));
+      expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", hair.dressedUrl);
+      expect(screen.getByTestId("roupa-sobreposta")).toHaveAttribute("src", look.overlay);
+      fireEvent.click(screen.getByRole("button", { name: "Roupas" }));
+      fireEvent.click(screen.getByRole("button", { name: look.nome }));
+      expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("data-hair", hair.id);
+      expect(screen.getByRole("button", { name: look.nome })).toHaveAttribute("aria-pressed", "true");
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Limpar" }));
+    expect(screen.queryByTestId("roupa-sobreposta")).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("data-hair", "");
+  });
   it("Limpar restaura a roupa branca e desmarca os looks", () => {
     abrir(); fireEvent.click(screen.getByRole("button", { name: "Roupas" }));
     fireEvent.click(screen.getByRole("button", { name: "Look floral" }));

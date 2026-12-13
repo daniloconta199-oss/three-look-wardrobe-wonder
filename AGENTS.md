@@ -41,5 +41,5 @@ use the editor.
 - Size the dressing-room stage and closet with shared container-relative top/bottom bounds, reserving the footer height; this keeps the enlarged composition from overlapping controls on short phones.
 
 - Keep the look catalog and pure selection helpers in src/lib/looks.ts; all full-body images share the existing stage frame to avoid layout jumps.
-- Keep the hair catalog in src/lib/looks.ts with separate thumbnail and full-body URLs; choosing clothing clears the hair photo because these are complete illustrations, not composable layers.
+- Keep the hair catalog in src/lib/looks.ts with separate thumbnail and full-body URLs; render a garment overlay on its dress-only base when clothing and hair are both selected, preserving both independent selections.
 - Persist guest looks in the Cloud guest_looks table via validated server functions scoped by a hashed, high-entropy HTTP-only cookie capability; no public table grants or visitor-supplied owner identifiers.
