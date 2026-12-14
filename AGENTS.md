@@ -37,8 +37,8 @@ use the editor.
 - Keep a synchronous entry lock through the timed Lobby sequence and Closet reveal; this prevents duplicate entry and releases controls only after arrival.
 - Scope full-viewport phone sizing to the game canvas while the Closet is visible; this removes side gutters without changing the Lobby composition.
 - Draw scenery and preview-card fashion icons with CSS and inline SVG; complete character illustrations use uploaded CDN images rather than generated placeholders.
-- Keep the six Meus Looks preview cards independent from the character; selecting a card never swaps or layers artwork.
+- Keep the three Meus Looks cards mapped one-to-one to complete character illustrations; selecting a card swaps the single stage image and never layers artwork.
 - Size the dressing-room stage and closet with shared container-relative top/bottom bounds, reserving the footer height; this keeps the enlarged composition from overlapping controls on short phones.
 
 - Keep the complete-look catalog and pure helpers in src/lib/looks.ts; all full-body images share the existing stage frame to avoid layout jumps.
-- The legacy guest_looks server functions remain unused by the preview-only Vestiário; do not present preview-card selection as a persisted look.
+- Persist the selected look only in browser localStorage, read after hydration; Clear restores the basic illustration and removes the saved value.

@@ -1,5 +1,5 @@
 # Trabalho atual
 
-- [x] Remover as abas antigas e as camadas experimentais do Vestiário.
-- [x] Criar o painel Meus Looks com seis cards e seleção única.
-- [x] Conferir o layout, os toques nos cards e os testes no computador e no celular.
+- [ ] Colocar os três looks completos nos cards verticais do painel.
+- [ ] Ligar seleção, Aleatório, Limpar e persistência do look no navegador.
+- [ ] Testar toque nos três looks, salvar, reabrir e o layout no celular.

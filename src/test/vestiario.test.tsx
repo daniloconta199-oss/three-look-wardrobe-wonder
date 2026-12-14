@@ -2,34 +2,34 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MenuPrincipal } from "@/components/MenuPrincipal";
 import { Vestiario } from "@/components/Vestiario";
-import personagem from "@/assets/glam-personagem.png.asset.json";
+import { LOOKS, LOOK_STORAGE_KEY, lookUrl, randomLook } from "@/lib/looks";
 
 vi.mock("@/lib/menu-sound", () => ({ playMenuSound: vi.fn() }));
-beforeEach(() => vi.useFakeTimers());
-afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
+beforeEach(() => { vi.useFakeTimers(); window.localStorage.clear(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); window.localStorage.clear(); });
 
-const cards = () => Array.from({ length: 6 }, (_, index) => screen.getByRole("button", { name: `Look ${index + 1}: em breve` }));
+const cards = () => LOOKS.map((look) => screen.getByRole("button", { name: look.nome }));
 
 function abrir() {
   render(<Vestiario som={false} onSom={() => {}} onVoltar={() => {}} />);
 }
 
 describe("Vestiário inicial", () => {
-  it("abre a personagem completa e o painel Meus Looks sem as abas antigas", () => {
+  it("abre a personagem básica e três looks sem as abas antigas", () => {
     render(<MenuPrincipal />);
     fireEvent.click(screen.getByRole("button", { name: "JOGAR" }));
     expect(screen.getByRole("status", { name: "Entrando no vestiário" })).toBeInTheDocument();
     act(() => { vi.advanceTimersByTime(2250); });
 
     expect(screen.getByRole("region", { name: "Vestiário" })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", personagem.url);
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", lookUrl("basic"));
     expect(screen.getByRole("complementary", { name: "Meus Looks" })).toBeInTheDocument();
-    expect(cards()).toHaveLength(6);
-    expect(screen.getAllByText("Em breve")).toHaveLength(6);
+    expect(cards()).toHaveLength(3);
+    expect(screen.queryByText("Em breve")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Card \d selecionado/)).not.toBeInTheDocument();
     for (const aba of ["Cabelos", "Roupas", "Sapatos", "Acessórios"]) {
       expect(screen.queryByRole("button", { name: aba })).not.toBeInTheDocument();
     }
-    expect(screen.queryByTestId("roupa-sobreposta")).not.toBeInTheDocument();
     for (const name of ["Aleatório", "Limpar", "Salvar look"]) {
       expect(screen.getByRole("button", { name })).toBeEnabled();
     }
@@ -71,42 +71,51 @@ describe("Vestiário inicial", () => {
   });
 });
 
-describe("Cards Meus Looks", () => {
-  it("marca somente um card por vez", () => {
+describe("Looks completos", () => {
+  it.each(LOOKS)("veste $nome imediatamente e marca somente seu card", (look) => {
     abrir();
-    const [primeiro, segundo, terceiro] = cards();
-    for (const card of cards()) expect(card).toHaveAttribute("aria-pressed", "false");
-    fireEvent.click(primeiro!);
-    expect(primeiro).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("status")).toHaveTextContent("Card 1 selecionado");
-    fireEvent.click(segundo!);
-    expect(primeiro).toHaveAttribute("aria-pressed", "false");
-    expect(segundo).toHaveAttribute("aria-pressed", "true");
-    expect(terceiro).toHaveAttribute("aria-pressed", "false");
-    fireEvent.click(terceiro!);
-    expect(segundo).toHaveAttribute("aria-pressed", "false");
-    expect(terceiro).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: look.nome }));
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", look.url);
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("data-look", look.id);
+    expect(screen.getByRole("button", { name: look.nome })).toHaveAttribute("aria-pressed", "true");
     expect(cards().filter((card) => card.getAttribute("aria-pressed") === "true")).toHaveLength(1);
   });
 
-  it("Aleatório seleciona um card e Limpar desmarca todos", () => {
+  it("Aleatório veste um dos três looks", () => {
     vi.spyOn(Math, "random").mockReturnValue(.99);
     abrir();
     fireEvent.click(screen.getByRole("button", { name: "Aleatório" }));
-    expect(cards()[5]).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("status")).toHaveTextContent("Um card foi sorteado para você");
-    fireEvent.click(screen.getByRole("button", { name: "Limpar" }));
-    for (const card of cards()) expect(card).toHaveAttribute("aria-pressed", "false");
-    expect(screen.getByRole("status")).toHaveTextContent("Seleção limpa");
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", LOOKS[2]!.url);
+    expect(screen.getByRole("button", { name: "Look 3" })).toHaveAttribute("aria-pressed", "true");
+    expect([randomLook(0), randomLook(.5), randomLook(.99)]).toEqual(["floral", "night", "lilac"]);
   });
 
-  it("Salvar look informa que o recurso chega com os novos looks", () => {
+  it("Salvar guarda o look e o recupera ao fechar e reabrir", () => {
+    const first = render(<Vestiario som={false} onSom={() => {}} onVoltar={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "Look 2" }));
+    fireEvent.click(screen.getByRole("button", { name: "Salvar look" }));
+    expect(window.localStorage.getItem(LOOK_STORAGE_KEY)).toBe("night");
+    expect(screen.getByRole("status")).toHaveTextContent("Look salvo!");
+    first.unmount();
+
     abrir();
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", LOOKS[1]!.url);
+    expect(screen.getByRole("button", { name: "Look 2" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("Limpar restaura a roupa branca e remove o look salvo", () => {
+    abrir();
+    fireEvent.click(screen.getByRole("button", { name: "Look 1" }));
     fireEvent.click(screen.getByRole("button", { name: "Salvar look" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Escolha um card primeiro");
-    fireEvent.click(cards()[0]!);
-    fireEvent.click(screen.getByRole("button", { name: "Salvar look" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Salvar chega junto com os novos looks");
-    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", personagem.url);
+    fireEvent.click(screen.getByRole("button", { name: "Limpar" }));
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", lookUrl("basic"));
+    expect(window.localStorage.getItem(LOOK_STORAGE_KEY)).toBeNull();
+    for (const card of cards()) expect(card).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("ignora um valor salvo que não corresponde a um look", () => {
+    window.localStorage.setItem(LOOK_STORAGE_KEY, "valor-invalido");
+    abrir();
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", lookUrl("basic"));
   });
 });
