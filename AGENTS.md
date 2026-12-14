@@ -32,14 +32,13 @@ use the editor.
 - Keep the main-menu scenery as a CDN asset behind the controls, with its central mirror reserved for readable interactions; this preserves the dressing-room composition on the vertical game canvas.
 - Synthesize the short menu-click effect with a shared, gesture-created browser AudioContext and gate it with the sound toggle; this avoids external services and keeps audio failures from blocking controls.
 - Keep the dressing-room scene in Vestiario and its entry state in MenuPrincipal; returning to the menu preserves the sound setting without replaying the opening sequence.
-- Use uploaded full-body images for clothing and hair; shoes and accessories remain previews, and saving stays scoped to clothing until hair persistence is requested.
+- Use one clean full-body illustration on the dressing-room stage; the current Meus Looks cards are previews and must not composite hair or garment cutouts.
 - Animate the existing Lobby scene inside a clipped, unscaled effects layer; this keeps the mirror push-in and flash bounded to the game canvas.
 - Keep a synchronous entry lock through the timed Lobby sequence and Closet reveal; this prevents duplicate entry and releases controls only after arrival.
 - Scope full-viewport phone sizing to the game canvas while the Closet is visible; this removes side gutters without changing the Lobby composition.
-- Draw scenery and shoe/accessory previews with CSS and inline SVG; clothes and hair use uploaded CDN images rather than generated placeholders.
-- Keep category previews separate from the active full-body look so switching categories never removes clothing.
+- Draw scenery and preview-card fashion icons with CSS and inline SVG; complete character illustrations use uploaded CDN images rather than generated placeholders.
+- Keep the six Meus Looks preview cards independent from the character; selecting a card never swaps or layers artwork.
 - Size the dressing-room stage and closet with shared container-relative top/bottom bounds, reserving the footer height; this keeps the enlarged composition from overlapping controls on short phones.
 
-- Keep the look catalog and pure selection helpers in src/lib/looks.ts; all full-body images share the existing stage frame to avoid layout jumps.
-- Keep the hair catalog in src/lib/looks.ts with separate thumbnail and full-body URLs; render a garment overlay on its dress-only base when clothing and hair are both selected, preserving both independent selections.
-- Persist guest looks in the Cloud guest_looks table via validated server functions scoped by a hashed, high-entropy HTTP-only cookie capability; no public table grants or visitor-supplied owner identifiers.
+- Keep the complete-look catalog and pure helpers in src/lib/looks.ts; all full-body images share the existing stage frame to avoid layout jumps.
+- The legacy guest_looks server functions remain unused by the preview-only Vestiário; do not present preview-card selection as a persisted look.

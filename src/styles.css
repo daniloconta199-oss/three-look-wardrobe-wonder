@@ -350,8 +350,9 @@
 .vestiario-categorias [aria-pressed="true"] { background: linear-gradient(var(--boutique-rose), var(--boutique-rose-strong)); color: var(--boutique-white); box-shadow: 0 .6cqw 1.5cqw color-mix(in oklab, var(--boutique-rose) 25%, transparent); }
 .vestiario-categorias svg { width: 5cqw; height: 5cqw; }
 .vestiario-prateleiras { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: repeat(3, minmax(0,1fr)); flex: 1; min-height: 0; gap: 2cqw; }
-.vestiario-prateleiras > button { min-height: 0; display: grid; place-items: center; border: 1px solid var(--boutique-gold); border-bottom: 3px solid var(--boutique-gold-deep); border-radius: 2.5cqw; background: linear-gradient(145deg, var(--boutique-blush), color-mix(in oklab, var(--boutique-rose-light) 25%, var(--boutique-pearl))); box-shadow: inset 0 1px 0 var(--boutique-white); }
+.vestiario-prateleiras > button { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; padding: 1.5cqw 1cqw 1.8cqw; border: 1px solid var(--boutique-gold); border-bottom: 3px solid var(--boutique-gold-deep); border-radius: 2.5cqw; background: linear-gradient(145deg, var(--boutique-blush), color-mix(in oklab, var(--boutique-rose-light) 25%, var(--boutique-pearl))); box-shadow: inset 0 1px 0 var(--boutique-white); }
 .vestiario-prateleiras svg { width: min(12cqw, 80%); height: min(12cqw, 80%); color: var(--boutique-rose-strong); }
+.vestiario-em-breve-card { font-family: var(--vestiario-fashion-font); font-size: 3cqw; font-weight: 700; line-height: 1.1; }
 .vestiario-closet p { margin-top: 2cqw; font-size: 3cqw; font-weight: 700; line-height: 1.35; }
 .vestiario-em-breve { display: block; height: 2.8em; margin-top: 1cqw; font-size: 2.9cqw; color: var(--boutique-ink); line-height: 1.4; }
 .vestiario-acoes { position: absolute; bottom: max(1.5%, env(safe-area-inset-bottom)); left: 2%; right: 2%; display: flex; gap: 2.5cqw; z-index: 3; }
@@ -389,7 +390,8 @@
   background: linear-gradient(var(--boutique-rose-light), var(--boutique-rose) 48%, var(--boutique-rose-strong)); color: var(--boutique-white);
 }
 .vestiario-categorias [aria-pressed="true"], .vestiario-prateleiras [aria-pressed="true"] {
-  box-shadow: 0 1cqw 0 var(--boutique-gold-deep), 0 0 3cqw var(--boutique-gold), inset 0 .6cqw .3cqw var(--boutique-white);
+  border-width: 1.1cqw; border-color: var(--boutique-gold);
+  box-shadow: 0 1cqw 0 var(--boutique-gold-deep), 0 0 4cqw var(--boutique-gold), inset 0 .6cqw .3cqw var(--boutique-white);
 }
 .vestiario-prateleiras > button { overflow: hidden; }
 .vestiario-miniatura { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 34%; }
@@ -398,7 +400,7 @@
 .vestiario-prateleiras [aria-pressed="true"] .vestiario-item-numero { color: var(--boutique-white); }
 .vestiario-escolhido { position: absolute; top: .8cqw; right: .8cqw; display: grid; place-items: center; width: 4.5cqw; height: 4.5cqw; border-radius: 50%; background: var(--boutique-gold); color: var(--boutique-ink); border: .4cqw solid var(--boutique-white); }
 .vestiario-prateleiras .vestiario-escolhido svg { width: 3cqw; height: 3cqw; color: var(--boutique-ink); stroke-width: 4; }
-.vestiario-acoes button { padding: 2cqw .5cqw; }
+.vestiario-acoes button { padding: 2cqw .5cqw; font-family: var(--vestiario-fashion-font); letter-spacing: .01em; }
 .vestiario-acoes svg { width: 5.5cqw; height: 5.5cqw; stroke-width: 2.5; }
 .vestiario-categorias > button:active:not(:disabled), .vestiario-prateleiras > button:active:not(:disabled), .vestiario-acoes button:active:not(:disabled) {
   transform: translateY(.8cqw) scale(.95); box-shadow: 0 .2cqw 0 var(--boutique-gold-deep), inset 0 .5cqw 1cqw color-mix(in oklab, var(--boutique-ink) 25%, transparent);

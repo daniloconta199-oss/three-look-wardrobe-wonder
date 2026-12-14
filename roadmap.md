@@ -1,5 +1,5 @@
 # Trabalho atual
 
-- [x] Conferir transparência e ajustar alinhamento das três peças.
-- [x] Manter roupas e cabelos selecionados juntos.
-- [x] Conferir combinações no computador e celular e executar testes.
+- [x] Remover as abas antigas e as camadas experimentais do Vestiário.
+- [x] Criar o painel Meus Looks com seis cards e seleção única.
+- [x] Conferir o layout, os toques nos cards e os testes no computador e no celular.
