@@ -53,7 +53,7 @@ describe("Vestiário inicial", () => {
     fireEvent.click(jogar);
     fireEvent.click(screen.getByRole("button", { name: "Configurações" }));
     expect(screen.queryByRole("button", { name: "OK" })).not.toBeInTheDocument();
-    act(() => { vi.advanceTimersByTime(1799); });
+    act(() => { vi.advanceTimersByTime(599); });
     expect(screen.queryByRole("region", { name: "Vestiário" })).not.toBeInTheDocument();
     act(() => { vi.advanceTimersByTime(1); });
     expect(screen.getAllByRole("region", { name: "Vestiário" })).toHaveLength(1);
@@ -61,7 +61,7 @@ describe("Vestiário inicial", () => {
     expect(voltar).toBeDisabled();
     fireEvent.click(voltar);
     expect(screen.queryByRole("button", { name: "JOGAR" })).not.toBeInTheDocument();
-    act(() => { vi.advanceTimersByTime(450); });
+    act(() => { vi.advanceTimersByTime(650); });
     expect(voltar).toBeEnabled();
     fireEvent.click(voltar);
     expect(screen.getByRole("button", { name: "JOGAR" })).toBeEnabled();

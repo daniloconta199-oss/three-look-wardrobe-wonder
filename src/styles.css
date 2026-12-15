@@ -424,57 +424,47 @@
 }
 @media (prefers-reduced-motion: reduce) { .vestiario-cintila { animation: none; opacity: .6; } }
 
-/* Fashion entry: a brief mirror approach, satin sweep and soft closet reveal. */
-.menu-fundo { container-type: inline-size; overflow: hidden; touch-action: manipulation;
+/* One continuous fashion wipe survives the scene swap at its closed midpoint. */
+.menu-fundo, .entrada-jogo {
   --passagem-rosa: oklch(.64 .22 350); --passagem-rosa-claro: oklch(.88 .07 350);
   --passagem-lilas: oklch(.67 .13 305); --passagem-lilas-claro: oklch(.86 .07 305);
-  --passagem-ouro: oklch(.84 .1 85); --passagem-ouro-profundo: oklch(.63 .1 75);
-  --passagem-perola: oklch(.98 .015 350); --passagem-tinta: oklch(.38 .1 335);
-  --passagem-fashion-font: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+  --passagem-ouro: oklch(.84 .1 85); --passagem-perola: oklch(.98 .015 350);
 }
-.lobby-cena { transform-origin: 50% 42%; }
+.menu-fundo { container-type: inline-size; overflow: hidden; touch-action: manipulation; }
 .lobby-em-passagem { animation: none; }
-.lobby-em-passagem .lobby-cena { animation: lobby-avanco 1.8s ease-out both; will-change: transform; }
-.lobby-em-passagem .btn-jogar { animation: jogar-bounce .3s ease-out both; }
-.lobby-em-passagem .btn-jogar::after { animation: jogar-brilho .3s ease-out both; }
+.lobby-em-passagem .btn-jogar { animation: jogar-bounce .36s ease-out both; overflow: visible; }
+.lobby-em-passagem .btn-jogar::after { border-radius: inherit; animation: jogar-brilho .3s ease-out both; }
+.jogar-glitter { position: absolute; inset: 0; pointer-events: none; }
+.jogar-glitter i { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.jogar-glitter b { display: block; color: var(--passagem-ouro); font-size: 2.5vh; line-height: 1; animation: jogar-explosao .48s ease-out both; text-shadow: 0 0 1vh var(--passagem-perola); }
 .lobby-lampadas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 12; }
-.lobby-lampadas circle { fill: var(--passagem-perola); opacity: 0; animation: lampada-pisca .45s ease-in-out 2 both; }
+.lobby-lampadas circle { fill: var(--passagem-perola); opacity: 0; animation: lampada-pisca .35s ease-in-out both; }
 .entrada-jogo { position: absolute; inset: 0; z-index: 40; overflow: hidden; touch-action: none; cursor: wait; container-type: inline-size; }
-.passagem-cetim, .passagem-fitas, .passagem-particulas { position: absolute; inset: 0; pointer-events: none; }
-.passagem-cetim { background: radial-gradient(ellipse at 50% 38%, var(--passagem-perola), transparent 66%), linear-gradient(135deg, var(--passagem-rosa-claro), var(--passagem-lilas-claro)); animation: cetim-entra 1.8s ease both; }
-.passagem-cetim::after { content: ""; position: absolute; inset: 4%; border: 1px solid color-mix(in oklab, var(--passagem-perola) 80%, transparent); border-radius: 46% 46% 3cqw 3cqw; box-shadow: inset 0 0 8cqw color-mix(in oklab, var(--passagem-perola) 55%, transparent); }
-.passagem-fitas i { position: absolute; width: 180%; height: 30%; left: -40%; top: 18%; rotate: -32deg; background: linear-gradient(180deg, transparent, color-mix(in oklab, var(--passagem-perola) 85%, var(--passagem-rosa-claro)) 22%, var(--passagem-rosa-claro) 50%, var(--passagem-lilas) 97%, transparent); box-shadow: 0 1px 0 var(--passagem-perola); opacity: 0; animation: fita-desliza 1.25s ease-in-out .15s both; }
-.passagem-fitas i:nth-child(2) { top: 50%; animation-delay: .3s; opacity: 0; }
-.passagem-fitas i:nth-child(3) { top: 82%; animation-delay: .45s; opacity: 0; }
-.passagem-editorial { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--passagem-tinta); animation: editorial-entra 1.8s ease both; }
-.passagem-edicao { font-size: 2.5cqw; font-weight: 800; letter-spacing: .55cqw; }
-.passagem-editorial svg { width: 18cqw; height: 14cqw; margin: 5cqw 0 3cqw; color: var(--passagem-rosa); }
-.passagem-editorial strong { font-family: var(--passagem-fashion-font); font-size: 9cqw; line-height: 1.08; font-weight: 900; text-shadow: 0 2px 0 var(--passagem-perola); }
-.passagem-editorial em { font-style: italic; color: var(--passagem-rosa); }
-.passagem-detalhe { margin-top: 4cqw; font-size: 3.2cqw; letter-spacing: .1cqw; }
-.passagem-linha { width: 22cqw; height: 2px; margin-top: 5cqw; background: linear-gradient(90deg, transparent, var(--passagem-ouro-profundo), transparent); transform-origin: center; animation: linha-fashion 1.2s ease .5s both; }
-.passagem-particulas span { position: absolute; font-size: 3cqw; line-height: 1; color: var(--passagem-perola); text-shadow: 0 0 2cqw var(--passagem-lilas); opacity: 0; animation: particula-fashion 1.3s ease both; }
-.passagem-particulas span:nth-child(3n) { color: var(--passagem-ouro-profundo); font-size: 2cqw; }
-.vestiario-chegada { position: absolute; inset: 0; z-index: 40; touch-action: none; background: linear-gradient(135deg, var(--boutique-blush), var(--boutique-lilac-light)); animation: chegada-cetim .45s ease-out both; }
-@keyframes jogar-bounce { 0%,100% { transform: scale(1); } 40% { transform: scale(.94); } 75% { transform: scale(1.025); } }
-@keyframes jogar-brilho { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
-@keyframes lampada-pisca { 0%,100% { opacity: .15; } 50% { opacity: .85; filter: drop-shadow(0 0 8px var(--passagem-perola)); } }
-@keyframes lobby-avanco { from { transform: scale(1); } to { transform: scale(1.12); } }
-@keyframes cetim-entra { 0%,8% { opacity: 0; } 30%,100% { opacity: 1; } }
-@keyframes fita-desliza { 0% { opacity: 0; transform: translateX(-70%); } 22%,65% { opacity: .75; } 100% { opacity: 0; transform: translateX(70%); } }
-@keyframes editorial-entra { 0%,22% { opacity: 0; transform: translateY(3cqw); } 42%,82% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-2cqw); } }
-@keyframes particula-fashion { 0%,100% { opacity: 0; transform: translateY(2cqw) scale(.6); } 40%,65% { opacity: .85; transform: translateY(-2cqw) scale(1); } }
-@keyframes linha-fashion { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes chegada-cetim { from { opacity: 1; clip-path: inset(0); } to { opacity: 0; clip-path: inset(0 0 100% 0); } }
+.fashion-cortina { position: absolute; top: -2%; bottom: -2%; width: 51%; background: repeating-linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--passagem-perola) 35%, transparent) 6%, transparent 12%, color-mix(in oklab, var(--passagem-lilas) 55%, transparent) 18%, transparent 24%), linear-gradient(135deg, var(--passagem-rosa-claro), var(--passagem-rosa), var(--passagem-lilas)); box-shadow: inset 0 0 12cqw color-mix(in oklab, var(--passagem-lilas) 60%, transparent); will-change: transform; }
+.fashion-cortina.esquerda { left: 0; border-right: .6cqw solid var(--passagem-ouro); animation: cortina-esquerda 1.25s cubic-bezier(.65,0,.35,1) both; }
+.fashion-cortina.direita { right: 0; border-left: .6cqw solid var(--passagem-ouro); animation: cortina-direita 1.25s cubic-bezier(.65,0,.35,1) both; }
+.fashion-costura { position: absolute; left: 49.5%; width: 1%; top: 0; bottom: 0; background: var(--passagem-perola); box-shadow: 0 0 5cqw 2cqw var(--passagem-rosa-claro); animation: costura-brilha 1.25s ease both; }
+.fashion-holofotes { position: absolute; inset: 0; pointer-events: none; animation: luz-passarela 1.25s ease both; }
+.fashion-holofotes i { position: absolute; top: -20%; left: 0; width: 60%; height: 140%; transform-origin: 50% 0; background: linear-gradient(180deg, color-mix(in oklab, var(--passagem-perola) 70%, transparent), transparent 85%); clip-path: polygon(45% 0,55% 0,100% 100%,0 100%); animation: holofote-varre 1.25s ease-in-out both; }
+.fashion-holofotes i:nth-child(2) { left: 40%; animation-direction: reverse; }
+.passagem-particulas { position: absolute; inset: 0; pointer-events: none; }
+.passagem-particulas span { position: absolute; font-size: 3cqw; line-height: 1; color: var(--passagem-perola); text-shadow: 0 0 2cqw var(--passagem-lilas); opacity: 0; animation: particula-fashion .95s ease-out both; }
+.passagem-particulas span:nth-child(3n) { color: var(--passagem-ouro); font-size: 2cqw; }
+@keyframes jogar-bounce { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(.7vh) scale(.94); box-shadow: 0 .2vh 0 var(--glam-gold-deep), 0 0 5vh var(--passagem-rosa-claro); } 70% { transform: translateY(-.3vh) scale(1.05); } 100% { transform: translateY(0) scale(1); } }
+@keyframes jogar-brilho { from { transform: translateX(-100%); opacity: 0; } 40% { opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+@keyframes jogar-explosao { 0% { opacity: 0; transform: translateX(0) scale(.2); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(15vh) scale(1.2); } }
+@keyframes lampada-pisca { 0%,100% { opacity: 0; } 50% { opacity: .85; } }
+@keyframes cortina-esquerda { 0%,16% { transform: translateX(-105%); } 46%,52% { transform: translateX(0); } 100% { transform: translateX(-105%); } }
+@keyframes cortina-direita { 0%,16% { transform: translateX(105%); } 46%,52% { transform: translateX(0); } 100% { transform: translateX(105%); } }
+@keyframes costura-brilha { 0%,38%,65%,100% { opacity: 0; transform: scaleY(.2); } 47%,53% { opacity: .75; transform: scaleY(1); } }
+@keyframes holofote-varre { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+@keyframes luz-passarela { 0%,100% { opacity: 0; } 20%,75% { opacity: .55; } }
+@keyframes particula-fashion { 0% { opacity: 0; transform: translateY(8cqw) scale(.2) rotate(0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-18cqw) scale(1.2) rotate(100deg); } }
 @keyframes vestiario-revela { from { opacity: .6; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .lobby-em-passagem .lobby-cena, .lobby-em-passagem .btn-jogar, .lobby-em-passagem .btn-jogar::after { animation: none; }
-  .passagem-particulas, .passagem-fitas, .lobby-lampadas { display: none; }
-  .passagem-cetim { animation: chegada-reduzida .2s ease both; }
-  .passagem-editorial { animation: chegada-reduzida .2s ease .2s both; }
-  .passagem-linha { animation: none; }
-  .vestiario-chegada { animation: chegada-suave .45s ease both; }
-  .vestiario-cena { animation-name: chegada-reduzida; }
+  .lobby-em-passagem .btn-jogar, .lobby-em-passagem .btn-jogar::after { animation: none; }
+  .jogar-glitter, .passagem-particulas, .fashion-holofotes, .fashion-costura, .lobby-lampadas { display: none; }
+  .fashion-cortina { animation: fashion-reduzida 1.25s linear both !important; }
+  .vestiario-cena { animation: none; }
 }
-@keyframes chegada-reduzida { from { opacity: 0; } to { opacity: 1; } }
-@keyframes chegada-suave { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fashion-reduzida { 0%,100% { opacity: 0; } 40%,55% { opacity: 1; } }

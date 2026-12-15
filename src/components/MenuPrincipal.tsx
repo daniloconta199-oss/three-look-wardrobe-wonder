@@ -19,19 +19,17 @@ export function MenuPrincipal() {
     if (!entrando) return;
     const timer = setTimeout(() => {
       setJogando(true);
-    }, 1800);
+    }, 600);
     const liberar = setTimeout(() => {
       setEntrando(false);
       bloqueado.current = false;
-    }, 2250);
+    }, 1250);
     return () => { clearTimeout(timer); clearTimeout(liberar); };
   }, [entrando]);
 
-  if (jogando) {
-    return <Vestiario bloqueado={entrando} som={som} onSom={() => setSom(!som)} onVoltar={() => { if (!bloqueado.current) setJogando(false); }} />;
-  }
-
   return (
+    <>
+    {jogando ? <Vestiario bloqueado={entrando} som={som} onSom={() => setSom(!som)} onVoltar={() => { if (!bloqueado.current) setJogando(false); }} /> : (
     <div
       className={`menu-fundo absolute inset-0 z-20 ${entrando ? "lobby-em-passagem" : ""}`}
       aria-busy={entrando}
@@ -52,7 +50,8 @@ export function MenuPrincipal() {
 
       <div className="relative z-10 flex w-full flex-1 flex-col items-center justify-center gap-[2.6vh]">
         <button disabled={entrando} onClick={() => { if (bloqueado.current) return; bloqueado.current = true; setEntrando(true); }} className="menu-entra btn-jogar w-full py-[2.4vh] text-[4.2vh] font-black tracking-widest" style={{ animationDelay: entrando ? "0s" : ".3s" }}>
-          JOGAR
+          <span>JOGAR</span>
+          {entrando && <span className="jogar-glitter" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} style={{ rotate: `${i * 36}deg` }}><b>✦</b></i>)}</span>}
         </button>
         <button
           onClick={() => setConfig(true)}
@@ -109,23 +108,20 @@ export function MenuPrincipal() {
         </div>
       )}
       </div>
+    </div>
+    )}
       {entrando && (
-        <div className="entrada-jogo" role="status" aria-label="Entrando no vestiário">
+        <div className="entrada-jogo" role="status" aria-label="Entrando no vestiário" data-testid="fashion-passagem">
           <span className="sr-only">Entrando no vestiário…</span>
-          <div className="passagem-cetim" aria-hidden="true" />
-          <div className="passagem-fitas" aria-hidden="true"><i /><i /><i /></div>
-          <div className="passagem-editorial" aria-hidden="true">
-            <span className="passagem-edicao">GLAM STUDIO · FASHION</span>
-            <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M34 15a6 6 0 1 1 10 4c-3 2-4 3-4 7v3L9 46c-3 2-2 5 1 5h60c3 0 4-3 1-5L40 29" /><path d="m27 8 2-5m23 6 4-3M17 23l-5-1M60 23l6-1" /></svg>
-            <strong>Seu momento<br /><em>de brilhar</em></strong>
-            <span className="passagem-detalhe">O provador é todo seu</span>
-            <span className="passagem-linha" />
-          </div>
+          <div className="fashion-holofotes" aria-hidden="true"><i /><i /></div>
+          <div className="fashion-cortina esquerda" aria-hidden="true" />
+          <div className="fashion-cortina direita" aria-hidden="true" />
+          <div className="fashion-costura" aria-hidden="true" />
           <div className="passagem-particulas" aria-hidden="true">
-            {Array.from({ length: 14 }, (_, i) => <span key={i} style={{ left: `${8 + (i * 19) % 84}%`, top: `${12 + (i * 13) % 76}%`, animationDelay: `${300 + (i % 5) * 90}ms` }}>✦</span>)}
+            {Array.from({ length: 18 }, (_, i) => <span key={i} style={{ left: `${8 + (i * 19) % 84}%`, top: `${12 + (i * 13) % 76}%`, animationDelay: `${180 + (i % 5) * 45}ms` }}>✦</span>)}
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

@@ -91,7 +91,6 @@ export function Vestiario({ som, onSom, onVoltar, bloqueado = false }: Props) {
           <button disabled={bloqueado} onClick={salvar}><Bookmark /><span>Salvar look</span></button>
         </footer>
       </div>
-      {bloqueado && <div className="vestiario-chegada" aria-hidden="true" />}
     </section>
   );
 }
