@@ -112,13 +112,18 @@ export function MenuPrincipal() {
       {entrando && (
         <div className="entrada-jogo" role="status" aria-label="Entrando no vestiário">
           <span className="sr-only">Entrando no vestiário…</span>
-          <div className="passagem-raios" data-testid="passagem-raios" aria-hidden="true">
-            {Array.from({ length: 16 }, (_, i) => <i key={i} style={{ rotate: `${i * 22.5}deg` }} />)}
+          <div className="passagem-cetim" aria-hidden="true" />
+          <div className="passagem-fitas" aria-hidden="true"><i /><i /><i /></div>
+          <div className="passagem-editorial" aria-hidden="true">
+            <span className="passagem-edicao">GLAM STUDIO · FASHION</span>
+            <svg viewBox="0 0 80 60" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M34 15a6 6 0 1 1 10 4c-3 2-4 3-4 7v3L9 46c-3 2-2 5 1 5h60c3 0 4-3 1-5L40 29" /><path d="m27 8 2-5m23 6 4-3M17 23l-5-1M60 23l6-1" /></svg>
+            <strong>Seu momento<br /><em>de brilhar</em></strong>
+            <span className="passagem-detalhe">O provador é todo seu</span>
+            <span className="passagem-linha" />
           </div>
           <div className="passagem-particulas" aria-hidden="true">
-            {Array.from({ length: 20 }, (_, i) => <span key={i} style={{ left: `${12 + (i * 19) % 76}%`, top: `${18 + (i * 13) % 63}%`, animationDelay: `${220 + (i % 5) * 90}ms` }}>{i % 3 === 0 ? "♥" : "✦"}</span>)}
+            {Array.from({ length: 14 }, (_, i) => <span key={i} style={{ left: `${8 + (i * 19) % 84}%`, top: `${12 + (i * 13) % 76}%`, animationDelay: `${300 + (i % 5) * 90}ms` }}>✦</span>)}
           </div>
-          <div className="passagem-flash" data-testid="passagem-flash" aria-hidden="true" />
         </div>
       )}
     </div>
