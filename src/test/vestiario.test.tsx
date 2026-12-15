@@ -72,6 +72,16 @@ describe("Vestiário inicial", () => {
 });
 
 describe("Looks completos", () => {
+  it("mantém Começar sem função mesmo após escolher um look", () => {
+    abrir();
+    fireEvent.click(screen.getByRole("button", { name: "Look 3" }));
+    const comecar = screen.getByRole("button", { name: "COMEÇAR" });
+    expect(comecar).toBeDisabled();
+    fireEvent.click(comecar);
+    expect(screen.getByRole("region", { name: "Vestiário" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", LOOKS[2]!.url);
+  });
+
   it.each(LOOKS)("veste $nome imediatamente e marca somente seu card", (look) => {
     abrir();
     fireEvent.click(screen.getByRole("button", { name: look.nome }));

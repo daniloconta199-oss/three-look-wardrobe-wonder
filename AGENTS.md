@@ -42,3 +42,4 @@ use the editor.
 
 - Keep the complete-look catalog and pure helpers in src/lib/looks.ts; all full-body images share the existing stage frame to avoid layout jumps.
 - Persist the selected look only in browser localStorage, read after hydration; Clear restores the basic illustration and removes the saved value.
+- Keep the Start control disabled and without a click handler until gameplay is requested; it is a visual preview, not navigation.

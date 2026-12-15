@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, Bookmark, Check, RotateCcw, Shuffle, Sparkles, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, Bookmark, Check, Play, RotateCcw, Shuffle, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { playMenuSound } from "../lib/menu-sound";
 import { LOOKS, LOOK_STORAGE_KEY, isLookId, lookUrl, randomLook, type LookId } from "../lib/looks";
 
@@ -78,7 +78,12 @@ export function Vestiario({ som, onSom, onVoltar, bloqueado = false }: Props) {
               {look === item.id && <span className="vestiario-escolhido" aria-hidden="true"><Check /></span>}
             </button>)}
           </div>
-          <p>Seu estilo começa aqui</p><span className="sr-only" role="status">{aviso}</span>
+          <div className="vestiario-closet-base">
+            <p>Seu estilo começa aqui</p>
+            <button type="button" className="vestiario-comecar" disabled aria-describedby="comecar-descricao"><Play aria-hidden="true" /><span>COMEÇAR</span></button>
+            <span id="comecar-descricao" className="sr-only">Disponível em uma próxima etapa. Ainda não inicia o jogo.</span>
+          </div>
+          <span className="sr-only" role="status">{aviso}</span>
         </aside>
         <footer className="vestiario-acoes" aria-label="Ações do look">
           <button disabled={bloqueado} onClick={() => vestir(randomLook(Math.random()))}><Shuffle /><span>Aleatório</span></button>
