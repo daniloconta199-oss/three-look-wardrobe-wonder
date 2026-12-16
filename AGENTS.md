@@ -33,7 +33,7 @@ use the editor.
 - Synthesize the short menu-click effect with a shared, gesture-created browser AudioContext and gate it with the sound toggle; this avoids external services and keeps audio failures from blocking controls.
 - Keep the dressing-room scene in Vestiario and its entry state in MenuPrincipal; returning to the menu preserves the sound setting without replaying the opening sequence.
 - Use one clean full-body illustration on the dressing-room stage; the current Meus Looks cards are previews and must not composite hair or garment cutouts.
-- Keep the fashion entry as a persistent sibling of both scenes, with moving satin curtains and a scene swap at the closed midpoint; this prevents remounting or interrupting the reveal.
+- Keep the fashion entry as a persistent sibling of both scenes, with the menu controls exiting upward, a gentle scenery zoom, moving satin curtains and a scene swap at the closed midpoint; this prevents remounting or interrupting the reveal.
 - Keep a synchronous entry lock through the timed Lobby sequence and Closet reveal; this prevents duplicate entry and releases controls only after arrival.
 - Scope full-viewport phone sizing to the game canvas while the Closet is visible; this removes side gutters without changing the Lobby composition.
 - Draw scenery and preview-card fashion icons with CSS and inline SVG; complete character illustrations use uploaded CDN images rather than generated placeholders.

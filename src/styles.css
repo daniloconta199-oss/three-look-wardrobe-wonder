@@ -431,7 +431,10 @@
   --passagem-ouro: oklch(.84 .1 85); --passagem-perola: oklch(.98 .015 350);
 }
 .menu-fundo { container-type: inline-size; overflow: hidden; touch-action: manipulation; }
+.lobby-cenario { transform-origin: 50% 46%; will-change: transform; }
 .lobby-em-passagem { animation: none; }
+.lobby-em-passagem .lobby-cenario { animation: camarim-aproxima .62s cubic-bezier(.4,0,.2,1) both; }
+.lobby-em-passagem .glam-logo, .lobby-em-passagem .lobby-controles, .lobby-em-passagem .lobby-conta { animation: lobby-sai-por-cima .48s cubic-bezier(.55,0,1,.45) both; }
 .lobby-em-passagem .btn-jogar { animation: jogar-bounce .36s ease-out both; overflow: visible; }
 .lobby-em-passagem .btn-jogar::after { border-radius: inherit; animation: jogar-brilho .3s ease-out both; }
 .jogar-glitter { position: absolute; inset: 0; pointer-events: none; }
@@ -440,7 +443,7 @@
 .lobby-lampadas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 12; }
 .lobby-lampadas circle { fill: var(--passagem-perola); opacity: 0; animation: lampada-pisca .35s ease-in-out both; }
 .entrada-jogo { position: absolute; inset: 0; z-index: 40; overflow: hidden; touch-action: none; cursor: wait; container-type: inline-size; }
-.fashion-cortina { position: absolute; top: -2%; bottom: -2%; width: 51%; background: repeating-linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--passagem-perola) 35%, transparent) 6%, transparent 12%, color-mix(in oklab, var(--passagem-lilas) 55%, transparent) 18%, transparent 24%), linear-gradient(135deg, var(--passagem-rosa-claro), var(--passagem-rosa), var(--passagem-lilas)); box-shadow: inset 0 0 12cqw color-mix(in oklab, var(--passagem-lilas) 60%, transparent); will-change: transform; }
+.fashion-cortina { position: absolute; top: -2%; bottom: -2%; width: 51%; background: repeating-linear-gradient(90deg, var(--passagem-rosa) 0%, var(--passagem-rosa-claro) 4%, var(--passagem-rosa) 10%, color-mix(in oklab, var(--passagem-rosa) 72%, var(--glam-black)) 17%, var(--passagem-rosa) 23%), linear-gradient(135deg, var(--passagem-rosa-claro), var(--passagem-rosa) 55%, var(--passagem-lilas)); box-shadow: inset 0 0 10cqw color-mix(in oklab, var(--passagem-lilas) 48%, transparent); will-change: transform; }
 .fashion-cortina.esquerda { left: 0; border-right: .6cqw solid var(--passagem-ouro); animation: cortina-esquerda 1.25s cubic-bezier(.65,0,.35,1) both; }
 .fashion-cortina.direita { right: 0; border-left: .6cqw solid var(--passagem-ouro); animation: cortina-direita 1.25s cubic-bezier(.65,0,.35,1) both; }
 .fashion-costura { position: absolute; left: 49.5%; width: 1%; top: 0; bottom: 0; background: var(--passagem-perola); box-shadow: 0 0 5cqw 2cqw var(--passagem-rosa-claro); animation: costura-brilha 1.25s ease both; }
@@ -450,21 +453,25 @@
 .passagem-particulas { position: absolute; inset: 0; pointer-events: none; }
 .passagem-particulas span { position: absolute; font-size: 3cqw; line-height: 1; color: var(--passagem-perola); text-shadow: 0 0 2cqw var(--passagem-lilas); opacity: 0; animation: particula-fashion .95s ease-out both; }
 .passagem-particulas span:nth-child(3n) { color: var(--passagem-ouro); font-size: 2cqw; }
+@keyframes camarim-aproxima { from { transform: scale(1); } to { transform: scale(1.16); } }
+@keyframes lobby-sai-por-cima { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-16%) scale(.96); } }
 @keyframes jogar-bounce { 0% { transform: translateY(0) scale(1); } 35% { transform: translateY(.7vh) scale(.94); box-shadow: 0 .2vh 0 var(--glam-gold-deep), 0 0 5vh var(--passagem-rosa-claro); } 70% { transform: translateY(-.3vh) scale(1.05); } 100% { transform: translateY(0) scale(1); } }
 @keyframes jogar-brilho { from { transform: translateX(-100%); opacity: 0; } 40% { opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
 @keyframes jogar-explosao { 0% { opacity: 0; transform: translateX(0) scale(.2); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(15vh) scale(1.2); } }
 @keyframes lampada-pisca { 0%,100% { opacity: 0; } 50% { opacity: .85; } }
-@keyframes cortina-esquerda { 0%,16% { transform: translateX(-105%); } 46%,52% { transform: translateX(0); } 100% { transform: translateX(-105%); } }
-@keyframes cortina-direita { 0%,16% { transform: translateX(105%); } 46%,52% { transform: translateX(0); } 100% { transform: translateX(105%); } }
+@keyframes cortina-esquerda { 0%,10% { transform: translateX(-84%); } 46%,52% { transform: translateX(0); } 100% { transform: translateX(-105%); } }
+@keyframes cortina-direita { 0%,10% { transform: translateX(84%); } 46%,52% { transform: translateX(0); } 100% { transform: translateX(105%); } }
 @keyframes costura-brilha { 0%,38%,65%,100% { opacity: 0; transform: scaleY(.2); } 47%,53% { opacity: .75; transform: scaleY(1); } }
 @keyframes holofote-varre { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
 @keyframes luz-passarela { 0%,100% { opacity: 0; } 20%,75% { opacity: .55; } }
 @keyframes particula-fashion { 0% { opacity: 0; transform: translateY(8cqw) scale(.2) rotate(0); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-18cqw) scale(1.2) rotate(100deg); } }
-@keyframes vestiario-revela { from { opacity: .6; } to { opacity: 1; } }
+@keyframes vestiario-revela { from { opacity: .7; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {
-  .lobby-em-passagem .btn-jogar, .lobby-em-passagem .btn-jogar::after { animation: none; }
+  .lobby-em-passagem .btn-jogar, .lobby-em-passagem .btn-jogar::after, .lobby-em-passagem .lobby-cenario { animation: none; }
+  .lobby-em-passagem .glam-logo, .lobby-em-passagem .lobby-controles, .lobby-em-passagem .lobby-conta { animation: lobby-sai-reduzida .6s linear both; }
   .jogar-glitter, .passagem-particulas, .fashion-holofotes, .fashion-costura, .lobby-lampadas { display: none; }
   .fashion-cortina { animation: fashion-reduzida 1.25s linear both !important; }
   .vestiario-cena { animation: none; }
 }
+@keyframes lobby-sai-reduzida { from { opacity: 1; } to { opacity: 0; } }
 @keyframes fashion-reduzida { 0%,100% { opacity: 0; } 40%,55% { opacity: 1; } }

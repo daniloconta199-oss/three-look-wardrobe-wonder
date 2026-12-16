@@ -42,13 +42,13 @@ export function MenuPrincipal() {
       }}
     >
       <div className="lobby-cena absolute inset-0 flex flex-col items-center px-[17%] pt-[6%] pb-[23%]" data-testid="lobby-cena">
-      <img src={camarim.url} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+      <img src={camarim.url} alt="" aria-hidden="true" data-testid="lobby-cenario" className="lobby-cenario pointer-events-none absolute inset-0 h-full w-full object-cover" />
       <div className="glam-logo relative z-10 w-full">
         <img src={logo.url} alt="Glam Studio" className="block w-full" />
         <div className="glam-brilho absolute inset-0" />
       </div>
 
-      <div className="relative z-10 flex w-full flex-1 flex-col items-center justify-center gap-[2.6vh]">
+      <div className="lobby-controles relative z-10 flex w-full flex-1 flex-col items-center justify-center gap-[2.6vh]" data-testid="lobby-controles">
         <button disabled={entrando} onClick={() => { if (bloqueado.current) return; bloqueado.current = true; setEntrando(true); }} className="menu-entra btn-jogar w-full py-[2.4vh] text-[4.2vh] font-black tracking-widest" style={{ animationDelay: entrando ? "0s" : ".3s" }}>
           <span>JOGAR</span>
           {entrando && <span className="jogar-glitter" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} style={{ rotate: `${i * 36}deg` }}><b>✦</b></i>)}</span>}
@@ -63,7 +63,7 @@ export function MenuPrincipal() {
         </button>
       </div>
 
-      <div className="menu-entra relative z-10 flex w-full flex-col items-center gap-[1.4vh]" style={{ animationDelay: ".7s" }}>
+      <div className="lobby-conta menu-entra relative z-10 flex w-full flex-col items-center gap-[1.4vh]" style={{ animationDelay: ".7s" }}>
         <button
           onClick={() => setAviso("Login com Google em breve!")}
           className="btn-google flex w-full items-center justify-center gap-[10px] rounded-full px-3 py-[1.4vh]"
