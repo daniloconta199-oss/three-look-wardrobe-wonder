@@ -444,12 +444,6 @@
 .lobby-lampadas circle { fill: var(--passagem-perola); opacity: 0; animation: lampada-pisca .35s ease-in-out both; }
 .entrada-jogo { position: absolute; inset: 0; z-index: 40; overflow: hidden; touch-action: none; cursor: wait; container-type: inline-size; background: var(--passagem-rosa-claro); }
 .camarim-carga-imagem { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.camarim-carga-painel { position: absolute; inset-inline: 9%; bottom: max(5%, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 2cqw; padding: 4cqw; border: .4cqw solid var(--passagem-ouro); border-radius: 5cqw; background: color-mix(in oklab, var(--glam-black) 76%, transparent); color: var(--passagem-perola); box-shadow: 0 0 5cqw color-mix(in oklab, var(--passagem-ouro) 40%, transparent); }
-.camarim-carga-painel p { font-size: 5cqw; font-weight: 800; text-align: center; }
-.camarim-carga-painel strong { font-size: 4cqw; }
-.camarim-carga-barra { position: relative; width: 100%; height: 5cqw; border: .6cqw solid var(--passagem-ouro); border-radius: 999px; background: var(--passagem-perola); }
-.camarim-carga-preenchimento { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--passagem-lilas), var(--passagem-rosa)); transition: width 75ms linear; }
-.camarim-carga-barra i { position: absolute; top: 50%; width: 3.5cqw; height: 3.5cqw; border: .4cqw solid var(--passagem-perola); border-radius: .6cqw; background: var(--passagem-rosa); transform: translate(-50%, -50%) rotate(45deg); transition: left 75ms linear; }
 .fashion-cortina { position: absolute; top: -2%; bottom: -2%; width: 51%; background: repeating-linear-gradient(90deg, var(--passagem-rosa) 0%, var(--passagem-rosa-claro) 4%, var(--passagem-rosa) 10%, color-mix(in oklab, var(--passagem-rosa) 72%, var(--glam-black)) 17%, var(--passagem-rosa) 23%), linear-gradient(135deg, var(--passagem-rosa-claro), var(--passagem-rosa) 55%, var(--passagem-lilas)); box-shadow: inset 0 0 10cqw color-mix(in oklab, var(--passagem-lilas) 48%, transparent); will-change: transform; }
 .fashion-cortina.esquerda { left: 0; border-right: .6cqw solid var(--passagem-ouro); animation: cortina-esquerda 1.25s cubic-bezier(.65,0,.35,1) both; }
 .fashion-cortina.direita { right: 0; border-left: .6cqw solid var(--passagem-ouro); animation: cortina-direita 1.25s cubic-bezier(.65,0,.35,1) both; }

@@ -129,13 +129,14 @@ export function MenuPrincipal() {
       {mostrarCarga && (
         <div className="entrada-jogo" role="status" aria-label="Entrando no vestiário" data-testid="fashion-passagem">
           <img src={carregamento.url} alt="Camarim Glam Studio" width={768} height={1364} className="camarim-carga-imagem" fetchPriority="high" />
-          <div className="camarim-carga-painel">
-            <p>Carregando o camarim…</p>
-            <div role="progressbar" aria-label="Preparação do camarim" aria-valuenow={progresso} aria-valuemin={0} aria-valuemax={100} className="camarim-carga-barra">
-              <div className="camarim-carga-preenchimento" style={{ width: `${progresso}%` }} />
-              <i aria-hidden="true" style={{ left: `${progresso}%` }} />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-b from-transparent to-glam-floor" />
+          <div className="absolute inset-x-0 bottom-[6%] flex flex-col items-center gap-[1.2vh] px-[12%]">
+            <p className="glam-text text-[2.6vh] font-extrabold tracking-wide">CARREGANDO CAMARIM…</p>
+            <div role="progressbar" aria-label="Preparação do camarim" aria-valuenow={progresso} aria-valuemin={0} aria-valuemax={100} className="relative h-[3.6vh] w-full rounded-full border-[0.4vh] border-glam-gold bg-white">
+              <div className="h-full rounded-full bg-glam-pink" style={{ width: `${progresso}%` }} />
+              <i aria-hidden="true" className="absolute top-1/2 size-[2.6vh] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-[0.3vh] border-[0.25vh] border-white bg-glam-pink" style={{ left: `${progresso}%` }} />
             </div>
-            <strong>{progresso}%</strong>
+            <p className="glam-text text-[2vh] font-bold">{progresso}%</p>
           </div>
         </div>
       )}
