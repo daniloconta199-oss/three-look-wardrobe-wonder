@@ -8,30 +8,40 @@ describe("Entrada fashion", () => {
   beforeEach(() => { vi.useFakeTimers(); });
   afterEach(() => { cleanup(); vi.useRealTimers(); });
 
-  it("mantém a mesma transição ao trocar de cena e bloqueia toques até terminar", () => {
+  it("mostra a imagem e 100% antes de abrir; bloqueia duplicação e permite reentrada", () => {
     render(<MenuPrincipal />);
+    fireEvent.load(screen.getByTestId("preload-camarim"));
     const jogar = screen.getByRole("button", { name: "JOGAR" });
     fireEvent.click(jogar);
-    const passagem = screen.getByTestId("fashion-passagem");
     expect(jogar).toBeDisabled();
     fireEvent.click(jogar);
-    act(() => { vi.advanceTimersByTime(599); });
+    act(() => { vi.advanceTimersByTime(650); });
+    expect(screen.getByRole("img", { name: "Camarim Glam Studio" })).toBeInTheDocument();
+    const barra = screen.getByRole("progressbar", { name: "Preparação do camarim" });
+    expect(barra).toHaveAttribute("aria-valuenow", "0");
+    act(() => { vi.advanceTimersByTime(750); });
+    expect(barra).toHaveAttribute("aria-valuenow", "50");
+    act(() => { vi.advanceTimersByTime(750); });
+    expect(barra).toHaveAttribute("aria-valuenow", "100");
     expect(screen.queryByRole("region", { name: "Vestiário" })).not.toBeInTheDocument();
-    act(() => { vi.advanceTimersByTime(1); });
-    expect(screen.getByRole("region", { name: "Vestiário" })).toBeInTheDocument();
-    expect(screen.getByTestId("fashion-passagem")).toBe(passagem);
-    const voltar = screen.getByRole("button", { name: "Voltar ao menu" });
-    expect(voltar).toBeDisabled();
-    fireEvent.click(voltar);
-    act(() => { vi.advanceTimersByTime(649); });
-    expect(voltar).toBeDisabled();
-    act(() => { vi.advanceTimersByTime(1); });
+    act(() => { vi.advanceTimersByTime(250); });
     expect(screen.queryByTestId("fashion-passagem")).not.toBeInTheDocument();
-    expect(voltar).toBeEnabled();
-    fireEvent.click(voltar);
-    expect(screen.getByRole("button", { name: "JOGAR" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Voltar ao menu" }));
     fireEvent.click(screen.getByRole("button", { name: "JOGAR" }));
-    act(() => { vi.advanceTimersByTime(1250); });
-    expect(screen.getByRole("button", { name: "Voltar ao menu" })).toBeEnabled();
+    act(() => { vi.advanceTimersByTime(650); });
+    expect(screen.getByRole("progressbar", { name: "Preparação do camarim" })).toHaveAttribute("aria-valuenow", "0");
+  });
+
+  it("espera a imagem e permite prosseguir se o carregamento falhar", () => {
+    render(<MenuPrincipal />);
+    fireEvent.click(screen.getByRole("button", { name: "JOGAR" }));
+    act(() => { vi.advanceTimersByTime(650); });
+    act(() => { vi.advanceTimersByTime(3000); });
+    expect(screen.getByRole("progressbar", { name: "Preparação do camarim" })).toHaveAttribute("aria-valuenow", "0");
+    expect(screen.queryByRole("region", { name: "Vestiário" })).not.toBeInTheDocument();
+    fireEvent.error(screen.getByTestId("preload-camarim"));
+    act(() => { vi.advanceTimersByTime(1500); });
+    act(() => { vi.advanceTimersByTime(250); });
+    expect(screen.getByRole("region", { name: "Vestiário" })).toBeInTheDocument();
   });
 });

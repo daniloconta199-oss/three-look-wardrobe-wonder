@@ -32,7 +32,10 @@ describe("Menu click sounds", () => {
     fireEvent.click(screen.getByRole("button", { name: "OK" }));
     fireEvent.click(screen.getByRole("button", { name: "JOGAR" }));
     expect(playMenuSound).toHaveBeenLastCalledWith(false);
-    act(() => { vi.advanceTimersByTime(2250); });
+    fireEvent.load(screen.getByTestId("preload-camarim"));
+    act(() => { vi.advanceTimersByTime(650); });
+    act(() => { vi.advanceTimersByTime(1500); });
+    act(() => { vi.advanceTimersByTime(250); });
     fireEvent.click(screen.getByRole("button", { name: "Voltar ao menu" }));
     fireEvent.click(screen.getByRole("button", { name: "Configurações" }));
     fireEvent.click(screen.getByRole("switch", { name: "Som" }));

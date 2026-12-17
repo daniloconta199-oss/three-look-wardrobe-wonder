@@ -10,6 +10,13 @@ afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); window.lo
 
 const cards = () => LOOKS.map((look) => screen.getByRole("button", { name: look.nome }));
 
+function concluirEntrada() {
+  fireEvent.load(screen.getByTestId("preload-camarim"));
+  act(() => { vi.advanceTimersByTime(650); });
+  act(() => { vi.advanceTimersByTime(1500); });
+  act(() => { vi.advanceTimersByTime(250); });
+}
+
 function abrir() {
   render(<Vestiario som={false} onSom={() => {}} onVoltar={() => {}} />);
 }
@@ -18,8 +25,7 @@ describe("Vestiário inicial", () => {
   it("abre a personagem básica e três looks sem as abas antigas", () => {
     render(<MenuPrincipal />);
     fireEvent.click(screen.getByRole("button", { name: "JOGAR" }));
-    expect(screen.getByRole("status", { name: "Entrando no vestiário" })).toBeInTheDocument();
-    act(() => { vi.advanceTimersByTime(2250); });
+    concluirEntrada();
 
     expect(screen.getByRole("region", { name: "Vestiário" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("src", lookUrl("basic"));
@@ -38,7 +44,7 @@ describe("Vestiário inicial", () => {
   it("volta ao menu preservando o som escolhido", () => {
     render(<MenuPrincipal />);
     fireEvent.click(screen.getByRole("button", { name: "JOGAR" }));
-    act(() => { vi.advanceTimersByTime(2250); });
+    concluirEntrada();
     fireEvent.click(screen.getByRole("button", { name: "Som do vestiário" }));
     expect(screen.getByRole("button", { name: "Som do vestiário" })).toHaveAttribute("aria-pressed", "false");
     fireEvent.click(screen.getByRole("button", { name: "Voltar ao menu" }));
@@ -53,20 +59,12 @@ describe("Vestiário inicial", () => {
     fireEvent.click(jogar);
     fireEvent.click(screen.getByRole("button", { name: "Configurações" }));
     expect(screen.queryByRole("button", { name: "OK" })).not.toBeInTheDocument();
-    act(() => { vi.advanceTimersByTime(599); });
-    expect(screen.queryByRole("region", { name: "Vestiário" })).not.toBeInTheDocument();
-    act(() => { vi.advanceTimersByTime(1); });
+    concluirEntrada();
     expect(screen.getAllByRole("region", { name: "Vestiário" })).toHaveLength(1);
-    const voltar = screen.getByRole("button", { name: "Voltar ao menu" });
-    expect(voltar).toBeDisabled();
-    fireEvent.click(voltar);
-    expect(screen.queryByRole("button", { name: "JOGAR" })).not.toBeInTheDocument();
-    act(() => { vi.advanceTimersByTime(650); });
-    expect(voltar).toBeEnabled();
-    fireEvent.click(voltar);
+    fireEvent.click(screen.getByRole("button", { name: "Voltar ao menu" }));
     expect(screen.getByRole("button", { name: "JOGAR" })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "JOGAR" }));
-    act(() => { vi.advanceTimersByTime(2250); });
+    concluirEntrada();
     expect(screen.getAllByRole("region", { name: "Vestiário" })).toHaveLength(1);
   });
 });

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import logo from "../assets/glam_studio_logo.png.asset.json";
 import camarim from "../assets/glam_menu_camarim.png.asset.json";
+import carregamento from "../assets/camarim-carregamento.png.asset.json";
 import { playMenuSound } from "../lib/menu-sound";
 import { Vestiario } from "./Vestiario";
 
@@ -13,22 +14,37 @@ export function MenuPrincipal() {
   const [aviso, setAviso] = useState("");
   const [jogando, setJogando] = useState(false);
   const [entrando, setEntrando] = useState(false);
+  const [imagemPronta, setImagemPronta] = useState(false);
+  const [mostrarCarga, setMostrarCarga] = useState(false);
+  const [progresso, setProgresso] = useState(0);
   const bloqueado = useRef(false);
 
   useEffect(() => {
     if (!entrando) return;
+    const timer = setTimeout(() => setMostrarCarga(true), 650);
+    return () => clearTimeout(timer);
+  }, [entrando]);
+
+  useEffect(() => {
+    if (!mostrarCarga || !imagemPronta || progresso >= 100) return;
+    const timer = setInterval(() => setProgresso((p) => Math.min(100, p + 5)), 75);
+    return () => clearInterval(timer);
+  }, [mostrarCarga, imagemPronta, progresso >= 100]);
+
+  useEffect(() => {
+    if (!entrando || progresso < 100) return;
     const timer = setTimeout(() => {
       setJogando(true);
-    }, 600);
-    const liberar = setTimeout(() => {
       setEntrando(false);
+      setMostrarCarga(false);
       bloqueado.current = false;
-    }, 1250);
-    return () => { clearTimeout(timer); clearTimeout(liberar); };
-  }, [entrando]);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [entrando, progresso]);
 
   return (
     <>
+    <img src={carregamento.url} alt="" aria-hidden="true" className="hidden" fetchPriority="low" onLoad={() => setImagemPronta(true)} onError={() => setImagemPronta(true)} data-testid="preload-camarim" />
     {jogando ? <Vestiario bloqueado={entrando} som={som} onSom={() => setSom(!som)} onVoltar={() => { if (!bloqueado.current) setJogando(false); }} /> : (
     <div
       className={`menu-fundo absolute inset-0 z-20 ${entrando ? "lobby-em-passagem" : ""}`}
@@ -49,7 +65,7 @@ export function MenuPrincipal() {
       </div>
 
       <div className="lobby-controles relative z-10 flex w-full flex-1 flex-col items-center justify-center gap-[2.6vh]" data-testid="lobby-controles">
-        <button disabled={entrando} onClick={() => { if (bloqueado.current) return; bloqueado.current = true; setEntrando(true); }} className="menu-entra btn-jogar w-full py-[2.4vh] text-[4.2vh] font-black tracking-widest" style={{ animationDelay: entrando ? "0s" : ".3s" }}>
+        <button disabled={entrando} onClick={() => { if (bloqueado.current) return; bloqueado.current = true; setProgresso(0); setEntrando(true); }} className="menu-entra btn-jogar w-full py-[2.4vh] text-[4.2vh] font-black tracking-widest" style={{ animationDelay: entrando ? "0s" : ".3s" }}>
           <span>JOGAR</span>
           {entrando && <span className="jogar-glitter" aria-hidden="true">{Array.from({ length: 10 }, (_, i) => <i key={i} style={{ rotate: `${i * 36}deg` }}><b>✦</b></i>)}</span>}
         </button>
@@ -110,15 +126,16 @@ export function MenuPrincipal() {
       </div>
     </div>
     )}
-      {entrando && (
+      {mostrarCarga && (
         <div className="entrada-jogo" role="status" aria-label="Entrando no vestiário" data-testid="fashion-passagem">
-          <span className="sr-only">Entrando no vestiário…</span>
-          <div className="fashion-holofotes" aria-hidden="true"><i /><i /></div>
-          <div className="fashion-cortina esquerda" aria-hidden="true" />
-          <div className="fashion-cortina direita" aria-hidden="true" />
-          <div className="fashion-costura" aria-hidden="true" />
-          <div className="passagem-particulas" aria-hidden="true">
-            {Array.from({ length: 18 }, (_, i) => <span key={i} style={{ left: `${8 + (i * 19) % 84}%`, top: `${12 + (i * 13) % 76}%`, animationDelay: `${180 + (i % 5) * 45}ms` }}>✦</span>)}
+          <img src={carregamento.url} alt="Camarim Glam Studio" width={768} height={1364} className="camarim-carga-imagem" fetchPriority="high" />
+          <div className="camarim-carga-painel">
+            <p>Carregando o camarim…</p>
+            <div role="progressbar" aria-label="Preparação do camarim" aria-valuenow={progresso} aria-valuemin={0} aria-valuemax={100} className="camarim-carga-barra">
+              <div className="camarim-carga-preenchimento" style={{ width: `${progresso}%` }} />
+              <i aria-hidden="true" style={{ left: `${progresso}%` }} />
+            </div>
+            <strong>{progresso}%</strong>
           </div>
         </div>
       )}
