@@ -73,11 +73,11 @@ describe("Looks completos", () => {
   it.each(["Sapato", "Bolsa", "Coroa"])("mostra Em breve em %s sem alterar o look nem os três cards", (categoria) => {
     abrir();
     fireEvent.click(screen.getByRole("button", { name: "Look 2" }));
-    fireEvent.click(screen.getByRole("button", { name: categoria, exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: categoria }));
     expect(screen.getByRole("status")).toHaveTextContent(`${categoria}: Em breve`);
     expect(screen.getByRole("img", { name: "Personagem no vestiário" })).toHaveAttribute("data-look", "night");
     expect(cards()).toHaveLength(3);
-    fireEvent.click(screen.getByRole("button", { name: "Looks", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Looks" }));
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
   it("mantém Começar sem função mesmo após escolher um look", () => {
